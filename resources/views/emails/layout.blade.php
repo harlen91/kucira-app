@@ -6,9 +6,9 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>@yield('title', 'Kucira')</title>
 </head>
-<body style="margin: 0; padding: 0; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1e293b; -webkit-font-smoothing: antialiased;">
+<body style="margin: 0; padding: 0; background-color: #FAF8F4; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #16211F; -webkit-font-smoothing: antialiased;">
     <!-- Outer wrapper -->
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f1f5f9; padding: 32px 16px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #FAF8F4; padding: 32px 16px;">
         <tr>
             <td align="center">
                 <!-- Preheader (hidden in visible body, visible in inbox preview) -->
@@ -20,11 +20,11 @@
                 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width: 600px; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);">
                     <!-- Header -->
                     <tr>
-                        <td align="center" style="background-color: #1e3a8a; background-image: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); padding: 32px 28px;">
-                            <div style="font-size: 28px; font-weight: 800; letter-spacing: -0.5px; color: #ffffff; line-height: 1.1;">
-                                Kuci<span style="color: #93c5fd;">ra</span>
+                        <td align="center" style="background-color: #0F5257; background-image: linear-gradient(135deg, #0F5257 0%, #0A3B3F 100%); padding: 32px 28px;">
+                            <div style="font-size: 28px; font-weight: 800; letter-spacing: -0.5px; color: #FAF8F4; line-height: 1.1;">
+                                Kuci<span style="color: #BFE0DC;">ra</span>
                             </div>
-                            <div style="margin-top: 6px; font-size: 13px; font-weight: 500; color: #dbeafe; letter-spacing: 0.2px;">
+                            <div style="margin-top: 6px; font-size: 13px; font-weight: 500; color: #D5E6E4; letter-spacing: 0.2px;">
                                 Platform Manajemen &amp; Kasir Laundry Cloud
                             </div>
                         </td>
@@ -56,10 +56,10 @@
                             </p>
                             <p style="margin: 0 0 12px 0;">
                                 WhatsApp Support:
-                                <a href="https://wa.me/6285261722232" style="color: #2563eb; text-decoration: none; font-weight: 600;">085261722232</a>
+                                <a href="https://wa.me/6285261722232" style="color: #0F5257; text-decoration: none; font-weight: 600;">085261722232</a>
                                 &nbsp;&bull;&nbsp;
                                 Email:
-                                <a href="mailto:kucira@edukasikodenusantara.biz.id" style="color: #2563eb; text-decoration: none;">kucira@edukasikodenusantara.biz.id</a>
+                                <a href="mailto:kucira@edukasikodenusantara.biz.id" style="color: #0F5257; text-decoration: none;">kucira@edukasikodenusantara.biz.id</a>
                             </p>
                             <p style="margin: 0; color: #94a3b8; font-size: 11px;">
                                 Email ini dikirim secara otomatis oleh sistem Kucira. Mohon tidak membalas langsung ke email ini.<br>

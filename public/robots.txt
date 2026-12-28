@@ -1,2 +1,23 @@
 User-agent: *
-Disallow:
+Allow: /
+Allow: /register
+Allow: /cek-status
+Disallow: /dashboard
+Disallow: /pos
+Disallow: /shifts
+Disallow: /transactions
+Disallow: /services
+Disallow: /customers
+Disallow: /users
+Disallow: /expenses
+Disallow: /inventories
+Disallow: /reports
+Disallow: /settings
+Disallow: /subscription
+Disallow: /superadmin
+Disallow: /profile
+Disallow: /email
+Disallow: /forgot-password
+Disallow: /reset-password
+
+Sitemap: https://kucira.edukasikodenusantara.biz.id/sitemap.xml

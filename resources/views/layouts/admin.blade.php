@@ -9,14 +9,19 @@
     <meta name="author" content="">
 
     <title>{{ config('app.name', 'Kucira') }} - @yield('title')</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
 
-    <!-- Custom fonts for this template-->
+    <!-- Custom fonts matching DESIGN.md -->
     <link href="{{ asset('assets/vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Custom styles for this template-->
+    <!-- Base & Kucira Theme styles -->
     <link href="{{ asset('assets/css/sb-admin-2.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/kucira-theme.css') }}" rel="stylesheet">
     @stack('css')
 </head>
 
@@ -26,12 +31,12 @@
     <div id="wrapper">
 
         <!-- Sidebar -->
-        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion {{ auth()->user()->isSuperAdmin() ? 'kucira-superadmin-sidebar' : '' }}" id="accordionSidebar">
 
             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ url('/') }}">
                 <div class="sidebar-brand-icon">
-                    <img src="{{ asset('assets/img/app-icon.jpg') }}" alt="Logo" class="rounded shadow-sm" style="width: 38px; height: 38px; object-fit: cover;">
+                    <img src="{{ asset('assets/img/app-icon.jpg') }}" alt="Logo Kucira" width="38" height="38" class="rounded shadow-sm" style="width: 38px; height: 38px; object-fit: cover;">
                 </div>
                 <div class="sidebar-brand-text mx-3">Kucira</div>
             </a>
@@ -40,7 +45,7 @@
             <hr class="sidebar-divider my-0">
 
             <!-- Nav Item - Dashboard -->
-            <li class="nav-item">
+            <li class="nav-item {{ request()->routeIs('superadmin.dashboard', 'dashboard') ? 'active' : '' }}">
                 @if(auth()->user()->isSuperAdmin())
                 <a class="nav-link" href="{{ route('superadmin.dashboard') }}">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
@@ -57,12 +62,12 @@
             <hr class="sidebar-divider">
             <div class="sidebar-heading">SaaS Management</div>
 
-            <li class="nav-item">
+            <li class="nav-item {{ request()->routeIs('superadmin.tenants*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('superadmin.tenants') }}">
                     <i class="fas fa-fw fa-store-alt"></i>
                     <span>Kelola Tenant</span></a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item {{ request()->routeIs('superadmin.invoices*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('superadmin.invoices') }}">
                     <i class="fas fa-fw fa-file-invoice-dollar"></i>
                     <span>Invoice Langganan</span></a>
@@ -77,21 +82,21 @@
             <div class="sidebar-heading">Operasional Kasir</div>
 
             <!-- Nav Item - POS -->
-            <li class="nav-item">
+            <li class="nav-item {{ request()->routeIs('pos.*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('pos.index') }}">
                     <i class="fas fa-fw fa-cash-register"></i>
                     <span>Mesin Kasir (POS)</span></a>
             </li>
 
             <!-- Nav Item - Shift -->
-            <li class="nav-item">
+            <li class="nav-item {{ request()->routeIs('shifts.*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('shifts.index') }}">
                     <i class="fas fa-fw fa-clock"></i>
                     <span>Shift Kasir</span></a>
             </li>
 
             <!-- Nav Item - Transaksi -->
-            <li class="nav-item">
+            <li class="nav-item {{ request()->routeIs('transactions.*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('transactions.index') }}">
                     <i class="fas fa-fw fa-list"></i>
                     <span>Data Transaksi</span></a>
@@ -107,17 +112,17 @@
             </div>
 
             <!-- Nav Item - Master Data Collapse Menu -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseMaster"
-                    aria-expanded="true" aria-controls="collapseMaster">
+            <li class="nav-item {{ request()->routeIs('services.*', 'customers.*', 'users.*') ? 'active' : '' }}">
+                <a class="nav-link {{ request()->routeIs('services.*', 'customers.*', 'users.*') ? '' : 'collapsed' }}" href="#" data-toggle="collapse" data-target="#collapseMaster"
+                    aria-expanded="{{ request()->routeIs('services.*', 'customers.*', 'users.*') ? 'true' : 'false' }}" aria-controls="collapseMaster">
                     <i class="fas fa-fw fa-database"></i>
                     <span>Basis Data Laundry</span>
                 </a>
-                <div id="collapseMaster" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                <div id="collapseMaster" class="collapse {{ request()->routeIs('services.*', 'customers.*', 'users.*') ? 'show' : '' }}" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{ route('services.index') }}">Layanan Laundry</a>
-                        <a class="collapse-item" href="{{ route('customers.index') }}">Data Pelanggan</a>
-                        <a class="collapse-item" href="{{ route('users.index') }}">Manajemen User</a>
+                        <a class="collapse-item {{ request()->routeIs('services.*') ? 'active' : '' }}" href="{{ route('services.index') }}">Layanan Laundry</a>
+                        <a class="collapse-item {{ request()->routeIs('customers.*') ? 'active' : '' }}" href="{{ route('customers.index') }}">Data Pelanggan</a>
+                        <a class="collapse-item {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}">Manajemen User</a>
                     </div>
                 </div>
             </li>
@@ -128,16 +133,16 @@
             </div>
 
             <!-- Nav Item - Inventori & Pengeluaran -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseFinance"
-                    aria-expanded="true" aria-controls="collapseFinance">
+            <li class="nav-item {{ request()->routeIs('expenses.*', 'inventories.*') ? 'active' : '' }}">
+                <a class="nav-link {{ request()->routeIs('expenses.*', 'inventories.*') ? '' : 'collapsed' }}" href="#" data-toggle="collapse" data-target="#collapseFinance"
+                    aria-expanded="{{ request()->routeIs('expenses.*', 'inventories.*') ? 'true' : 'false' }}" aria-controls="collapseFinance">
                     <i class="fas fa-fw fa-wallet"></i>
                     <span>Kontrol Internal</span>
                 </a>
-                <div id="collapseFinance" class="collapse" aria-labelledby="headingFinance" data-parent="#accordionSidebar">
+                <div id="collapseFinance" class="collapse {{ request()->routeIs('expenses.*', 'inventories.*') ? 'show' : '' }}" aria-labelledby="headingFinance" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{ route('expenses.index') }}">Pengeluaran Toko</a>
-                        <a class="collapse-item" href="{{ route('inventories.index') }}">Inventori (Stok)</a>
+                        <a class="collapse-item {{ request()->routeIs('expenses.*') ? 'active' : '' }}" href="{{ route('expenses.index') }}">Pengeluaran Toko</a>
+                        <a class="collapse-item {{ request()->routeIs('inventories.*') ? 'active' : '' }}" href="{{ route('inventories.index') }}">Inventori (Stok)</a>
                     </div>
                 </div>
             </li>
@@ -146,23 +151,23 @@
             <div class="sidebar-heading">Laporan & Pengaturan</div>
 
             <!-- Nav Item - Laporan -->
-            <li class="nav-item">
+            <li class="nav-item {{ request()->routeIs('reports.*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('reports.index') }}">
                     <i class="fas fa-fw fa-file-invoice"></i>
                     <span>Laporan Laba Rugi</span></a>
             </li>
 
             <!-- Nav Item - Pengaturan -->
-            <li class="nav-item">
+            <li class="nav-item {{ request()->routeIs('settings.*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('settings.index') }}">
                     <i class="fas fa-fw fa-cogs"></i>
                     <span>Pengaturan Struk & Sistem</span></a>
             </li>
 
             <!-- Nav Item - Subscription -->
-            <li class="nav-item">
+            <li class="nav-item {{ request()->routeIs('subscription.*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('subscription.index') }}">
-                    <i class="fas fa-fw fa-crown text-warning"></i>
+                    <i class="fas fa-fw fa-crown"></i>
                     <span>Paket Langganan</span>
                     @if(isset($currentTenant))
                     <span class="badge badge-{{ $currentTenant->status === 'active' ? 'success' : 'warning' }} float-right mt-1">
@@ -230,7 +235,7 @@
                     </div>
                     @elseif(auth()->user()->isSuperAdmin())
                     <div class="d-none d-md-flex align-items-center ml-2">
-                        <span class="badge badge-danger font-weight-bold py-1 px-2">
+                        <span class="badge badge-warning font-weight-bold py-1 px-2">
                             <i class="fas fa-shield-alt mr-1"></i> SuperAdmin Platform Mode
                         </span>
                     </div>

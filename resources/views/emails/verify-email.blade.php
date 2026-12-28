@@ -35,7 +35,7 @@
                     <tr>
                         <td style="padding: 4px 0; color: #64748b;">Paket Aktif</td>
                         <td style="padding: 4px 0;">
-                            <span style="display: inline-block; background-color: #dbeafe; color: #1d4ed8; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px;">
+                            <span style="display: inline-block; background-color: #E6F2F2; color: #0F5257; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px;">
                                 Free Trial 14 Hari
                             </span>
                         </td>
@@ -49,7 +49,7 @@
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 24px 0;">
         <tr>
             <td align="center">
-                <a href="{{ $verificationUrl }}" target="_blank" style="display: inline-block; background-color: #2563eb; color: #ffffff; font-size: 15px; font-weight: 700; text-decoration: none; padding: 14px 32px; border-radius: 8px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);">
+                <a href="{{ $verificationUrl }}" target="_blank" style="display: inline-block; background-color: #0F5257; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none; padding: 14px 32px; border-radius: 8px;">
                     Konfirmasi Email &amp; Aktifkan Akun
                 </a>
             </td>
@@ -57,9 +57,9 @@
     </table>
 
     <!-- Info notice -->
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #eff6ff; border-left: 4px solid #2563eb; border-radius: 4px; margin: 0 0 20px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #E6F2F2; border-left: 4px solid #0F5257; border-radius: 4px; margin: 0 0 20px 0;">
         <tr>
-            <td style="padding: 12px 16px; font-size: 13px; color: #1e40af; line-height: 1.55;">
+            <td style="padding: 12px 16px; font-size: 13px; color: #0A3B3F; line-height: 1.55;">
                 Tautan konfirmasi ini berlaku selama <strong>{{ $expireMinutes }} menit</strong>. Jika Anda tidak merasa mendaftar di Kucira, abaikan email ini dan akun tersebut tidak akan diaktifkan.
             </td>
         </tr>
@@ -69,7 +69,7 @@
     <p style="margin: 0 0 6px 0; font-size: 12px; color: #64748b;">
         Jika tombol di atas tidak dapat diklik, salin dan tempel tautan berikut ke browser Anda:
     </p>
-    <p style="margin: 0; font-size: 12px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px; word-break: break-all; color: #2563eb;">
-        <a href="{{ $verificationUrl }}" style="color: #2563eb; text-decoration: none;">{{ $verificationUrl }}</a>
+    <p style="margin: 0; font-size: 12px; background-color: #FAF8F4; border: 1px solid #E2DDD2; border-radius: 6px; padding: 10px 12px; word-break: break-all; color: #0F5257;">
+        <a href="{{ $verificationUrl }}" style="color: #0F5257; text-decoration: none;">{{ $verificationUrl }}</a>
     </p>
 @endsection

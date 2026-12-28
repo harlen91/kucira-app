@@ -5,12 +5,19 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Cek Status Laundry - Kucira</title>
+    <meta name="description" content="Lacak status cucian laundry Anda secara online di Kucira. Masukkan nomor invoice untuk melihat progres antrean, proses, selesai, atau siap diambil.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ route('status-checker.index') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <!-- Custom fonts for this template-->
     <link href="{{ asset('assets/vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="{{ asset('assets/css/sb-admin-2.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/kucira-theme.css') }}" rel="stylesheet">
     <style>
-        body { background-color: #f8f9fc; }
+        body { background-color: var(--bg-canvas); }
         .checker-card { margin-top: 50px; border-radius: 15px; border: none; }
         .status-badge { font-size: 1.2rem; padding: 10px 20px; }
     </style>
@@ -117,7 +124,7 @@
                     <a href="{{ route('login') }}" class="text-xs font-weight-bold text-gray-500 text-uppercase text-decoration-none">
                         <i class="fas fa-sign-in-alt mr-1"></i> Login Administrator / Kasir &rarr;
                     </a>
-                    <div class="text-xs text-gray-400 mt-2">&copy; {{ date('Y') }} Kucira — Sistem Manajemen Laundry Cloud</div>
+                    <div class="text-xs text-gray-400 mt-2">&copy; {{ date('Y') }} Kucira, Sistem Manajemen Laundry Cloud</div>
                 </div>
             </div>
         </div>

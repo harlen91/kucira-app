@@ -5,10 +5,15 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Konfirmasi Email - Kucira</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
     <link href="{{ asset('assets/vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="{{ asset('assets/css/sb-admin-2.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/kucira-theme.css') }}" rel="stylesheet">
 </head>
 <body class="bg-gradient-primary" style="min-height: 100vh; display: flex; align-items: center;">
     <div class="container">
@@ -16,7 +21,7 @@
             <div class="col-xl-6 col-lg-7 col-md-9">
                 <div class="text-center mb-4">
                     <a href="{{ url('/') }}" class="text-white text-decoration-none">
-                        <img src="{{ asset('assets/img/app-icon.jpg') }}" alt="Logo" class="rounded-circle shadow mb-2" style="width: 56px; height: 56px; object-fit: cover;">
+                        <img src="{{ asset('assets/img/app-icon.jpg') }}" alt="Logo Kucira" width="56" height="56" class="rounded-circle shadow mb-2" style="width: 56px; height: 56px; object-fit: cover;">
                         <h3 class="font-weight-bold mb-0">Kuci<span class="text-warning">ra</span></h3>
                     </a>
                 </div>

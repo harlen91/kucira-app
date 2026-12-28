@@ -30,8 +30,29 @@ class LandingPageController extends Controller
             return redirect()->route('dashboard');
         }
 
-        $plans = Plan::where('is_active', true)->where('slug', '!=', 'trial')->get();
+        $plans = Plan::where('is_active', true)
+            ->where('slug', '!=', 'trial')
+            ->orderBy('price')
+            ->get();
         $trialPlan = Plan::where('slug', 'trial')->first();
+
+        // Fallback read-only dari definisi resmi PlanSeeder bila tabel plans belum di-seed
+        if ($plans->isEmpty() || $trialPlan === null) {
+            $defaults = collect(\Database\Seeders\PlanSeeder::defaultPlans())
+                ->map(fn (array $data) => (new Plan())->forceFill($data));
+
+            if ($trialPlan === null) {
+                $trialPlan = $defaults->firstWhere('slug', 'trial');
+            }
+
+            if ($plans->isEmpty()) {
+                $plans = $defaults
+                    ->where('slug', '!=', 'trial')
+                    ->where('is_active', true)
+                    ->sortBy('price')
+                    ->values();
+            }
+        }
 
         return view('saas.landing', compact('plans', 'trialPlan'));
     }

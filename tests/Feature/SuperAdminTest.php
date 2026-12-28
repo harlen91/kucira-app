@@ -56,8 +56,10 @@ class SuperAdminTest extends TestCase
     public function test_superadmin_can_access_dashboard()
     {
         $response = $this->actingAs($this->superAdmin)->get(route('superadmin.dashboard'));
-        $response->assertStatus(200);
-        $response->assertSee('SuperAdmin SaaS Platform Analytics');
+        $response->assertStatus(200)
+            ->assertSee('SuperAdmin SaaS Platform Analytics')
+            ->assertSee('kucira-theme.css', false)
+            ->assertSee('kucira-superadmin-sidebar', false);
     }
 
     public function test_regular_owner_cannot_access_superadmin()

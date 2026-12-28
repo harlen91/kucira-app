@@ -93,6 +93,7 @@ class MultiTenancyTest extends TestCase
         // Login sebagai User Tenant A
         $responseA = $this->actingAs($this->userA)->get(route('customers.index'));
         $responseA->assertStatus(200);
+        $responseA->assertSee('kucira-theme.css', false);
         $responseA->assertSee('Pelanggan Rahasia A');
         $responseA->assertDontSee('Pelanggan Rahasia B');
 

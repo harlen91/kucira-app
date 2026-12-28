@@ -5,15 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Akun Baru - Kucira</title>
-    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <meta name="description" content="Daftar akun Kucira gratis 14 hari untuk mengelola kasir laundry kiloan dan satuan, cetak struk thermal, nota WhatsApp, dan laporan laba rugi.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ route('register.show') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="{{ asset('assets/vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/sb-admin-2.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/kucira-theme.css') }}" rel="stylesheet">
     <style>
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            background: linear-gradient(135deg, #0A3B3F 0%, #0F5257 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -36,7 +40,7 @@
             <div class="col-lg-6 col-md-8">
                 <div class="text-center mb-4">
                     <a href="{{ url('/') }}" class="text-white text-decoration-none">
-                        <img src="{{ asset('assets/img/app-icon.jpg') }}" alt="Logo"
+                        <img src="{{ asset('assets/img/app-icon.jpg') }}" alt="Logo Kucira" width="64" height="64"
                             class="rounded-circle shadow mb-2" style="width: 64px; height: 64px; object-fit: cover;">
                         <h3 class="font-weight-bold">Kuci<span class="text-warning">ra</span></h3>
                     </a>
@@ -139,7 +143,7 @@
                 </div>
 
                 <div class="text-center text-white-50 small mt-4">
-                    &copy; {{ date('Y') }} Kucira — Platform SaaS Manajemen Laundry
+                    &copy; {{ date('Y') }} Kucira, Platform SaaS Manajemen Laundry
                 </div>
             </div>
         </div>

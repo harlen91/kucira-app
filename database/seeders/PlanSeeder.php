@@ -8,11 +8,13 @@ use Illuminate\Database\Seeder;
 class PlanSeeder extends Seeder
 {
     /**
-     * Seed SaaS subscription plans (safe to run in production).
+     * Definisi resmi paket langganan SaaS Kucira.
+     *
+     * @return array<int, array<string, mixed>>
      */
-    public function run(): void
+    public static function defaultPlans(): array
     {
-        $plans = [
+        return [
             [
                 'name' => 'Starter (Free Trial 14 Hari)',
                 'slug' => 'trial',
@@ -89,8 +91,14 @@ class PlanSeeder extends Seeder
                 'is_active' => true,
             ],
         ];
+    }
 
-        foreach ($plans as $pData) {
+    /**
+     * Seed SaaS subscription plans (safe to run in production).
+     */
+    public function run(): void
+    {
+        foreach (self::defaultPlans() as $pData) {
             Plan::updateOrCreate(['slug' => $pData['slug']], $pData);
         }
     }
