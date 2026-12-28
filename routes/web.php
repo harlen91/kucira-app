@@ -112,6 +112,8 @@ Route::middleware(['auth', 'verified', 'check.subscription'])->group(function ()
     // POS / Mesin Kasir (DILINDUNGI SHIFT)
     Route::middleware(['check.shift'])->group(function () {
         Route::get('/pos', [POSController::class, 'index'])->name('pos.index');
+        Route::get('/pos/customers/search', [POSController::class, 'searchCustomers'])->name('pos.customers.search');
+        Route::post('/pos/customers/quick-store', [POSController::class, 'quickStoreCustomer'])->name('pos.customers.quick-store');
         Route::get('/pos/customer-data/{id}', [POSController::class, 'getCustomerData'])->name('pos.customer-data');
         Route::post('/pos/checkout', [POSController::class, 'checkout'])->name('pos.checkout');
     });

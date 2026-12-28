@@ -18,12 +18,131 @@ class POSController extends Controller
     public function index()
     {
         $services = Service::all();
-        $customers = Customer::all();
-        $promo_required_points = Setting::where('key', 'promo_required_points')->first()->value ?? 5;
-        $promo_service_id = Setting::where('key', 'promo_service_id')->first()->value ?? null;
+        $recentCustomers = Customer::whereNotNull('phone')
+            ->where('phone', '!=', '')
+            ->latest()
+            ->take(5)
+            ->get(['id', 'name', 'phone', 'address', 'points']);
+        $promo_required_points = (int) (Setting::where('key', 'promo_required_points')->value('value') ?? 5);
+        $promo_service_id = Setting::where('key', 'promo_service_id')->value('value');
         $promo_service = $promo_service_id ? Service::find($promo_service_id) : null;
 
-        return view('pos.index', compact('services', 'customers', 'promo_required_points', 'promo_service'));
+        return view('pos.index', compact('services', 'recentCustomers', 'promo_required_points', 'promo_service'));
+    }
+
+    public function searchCustomers(Request $request)
+    {
+        $q = trim((string) $request->query('q', ''));
+        $requiredPoints = (int) (Setting::where('key', 'promo_required_points')->value('value') ?? 5);
+
+        $query = Customer::whereNotNull('phone')
+            ->where('phone', '!=', '');
+
+        if ($q !== '') {
+            $digits = preg_replace('/\D+/', '', $q);
+            $altDigits = null;
+            if ($digits !== '') {
+                if (str_starts_with($digits, '62')) {
+                    $altDigits = '0' . substr($digits, 2);
+                } elseif (str_starts_with($digits, '0')) {
+                    $altDigits = '62' . substr($digits, 1);
+                }
+            }
+
+            $normalizedExpr = "REPLACE(REPLACE(REPLACE(REPLACE(phone, '-', ''), ' ', ''), '+', ''), '.', '')";
+
+            $query->where(function ($builder) use ($q, $digits, $altDigits, $normalizedExpr) {
+                $builder->where('name', 'like', "%{$q}%")
+                    ->orWhere('phone', 'like', "%{$q}%");
+
+                if ($digits !== '') {
+                    $builder->orWhereRaw("{$normalizedExpr} LIKE ?", ["%{$digits}%"]);
+                }
+
+                if ($altDigits !== null && $altDigits !== '') {
+                    $builder->orWhereRaw("{$normalizedExpr} LIKE ?", ["%{$altDigits}%"]);
+                }
+            });
+        }
+
+        $customers = $query->latest('updated_at')
+            ->take(10)
+            ->get(['id', 'name', 'phone', 'address', 'points'])
+            ->map(function (Customer $customer) use ($requiredPoints) {
+                return [
+                    'id' => $customer->id,
+                    'name' => $customer->name,
+                    'phone' => $customer->phone,
+                    'address' => $customer->address,
+                    'points' => (int) $customer->points,
+                    'can_claim_promo' => (int) $customer->points >= $requiredPoints,
+                ];
+            })
+            ->values();
+
+        return response()->json([
+            'success' => true,
+            'customers' => $customers,
+        ]);
+    }
+
+    public function quickStoreCustomer(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'phone' => 'required|string|max:30',
+            'address' => 'nullable|string|max:500',
+        ]);
+
+        $normalized = Customer::normalizePhone($validated['phone']);
+        if ($normalized === '') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Nomor HP / WhatsApp tidak valid.',
+            ], 422);
+        }
+
+        $variants = [$normalized];
+        if (str_starts_with($normalized, '0')) {
+            $variants[] = '62' . substr($normalized, 1);
+        }
+
+        $normalizedExpr = "REPLACE(REPLACE(REPLACE(REPLACE(phone, '-', ''), ' ', ''), '+', ''), '.', '')";
+        $placeholders = implode(',', array_fill(0, count($variants), '?'));
+
+        $existing = Customer::whereNotNull('phone')
+            ->where('phone', '!=', '')
+            ->whereRaw("{$normalizedExpr} IN ({$placeholders})", $variants)
+            ->first();
+
+        if ($existing) {
+            return response()->json([
+                'success' => false,
+                'duplicate' => true,
+                'message' => 'Nomor HP sudah terdaftar atas nama ' . $existing->name . '.',
+                'existing_customer' => [
+                    'id' => $existing->id,
+                    'name' => $existing->name,
+                    'phone' => $existing->phone,
+                    'address' => $existing->address,
+                    'points' => (int) $existing->points,
+                ],
+            ], 409);
+        }
+
+        $customer = Customer::create($validated);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Pelanggan baru berhasil ditambahkan.',
+            'customer' => [
+                'id' => $customer->id,
+                'name' => $customer->name,
+                'phone' => $customer->phone,
+                'address' => $customer->address,
+                'points' => 0,
+            ],
+        ], 201);
     }
 
     public function getCustomerData($id)
@@ -32,13 +151,18 @@ class POSController extends Controller
         if (!$customer) {
             return response()->json(['success' => false, 'message' => 'Pelanggan tidak ditemukan'], 404);
         }
-        return response()->json(['success' => true, 'points' => $customer->points]);
+        return response()->json([
+            'success' => true,
+            'points' => (int) $customer->points,
+            'is_walk_in' => $customer->isWalkIn(),
+        ]);
     }
 
     public function checkout(Request $request)
     {
         $validated = $request->validate([
-            'customer_id' => 'required|integer',
+            'is_walk_in' => 'nullable',
+            'customer_id' => 'required_without:is_walk_in|nullable|integer',
             'items' => 'required|array|min:1',
             'items.*.service_id' => 'required|integer',
             'items.*.qty' => 'required|numeric|gt:0|max:10000',
@@ -46,6 +170,14 @@ class POSController extends Controller
             'paid_amount' => 'required|numeric|min:0',
             'use_promo' => 'nullable',
         ]);
+
+        $isWalkIn = filter_var($request->input('is_walk_in', false), FILTER_VALIDATE_BOOLEAN);
+        if (!$isWalkIn && empty($validated['customer_id'])) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Silakan pilih pelanggan atau gunakan mode Pelanggan Umum.',
+            ], 422);
+        }
 
         $tenant = \App\Tenant\TenantContext::get();
         if ($tenant && !$tenant->canCreateTransaction()) {
@@ -57,7 +189,14 @@ class POSController extends Controller
 
         DB::beginTransaction();
         try {
-            $customer = Customer::lockForUpdate()->findOrFail($validated['customer_id']);
+            if ($isWalkIn) {
+                $walkIn = Customer::getOrCreateWalkIn();
+                $customer = Customer::lockForUpdate()->findOrFail($walkIn->id);
+            } else {
+                $customer = Customer::lockForUpdate()->findOrFail($validated['customer_id']);
+            }
+
+            $customerIsWalkIn = $customer->isWalkIn();
 
             $serviceIds = collect($validated['items'])->pluck('service_id')->unique()->values();
             $services = Service::with('inventories')
@@ -65,7 +204,7 @@ class POSController extends Controller
                 ->get()
                 ->keyBy('id');
 
-            $wantsPromo = filter_var($request->input('use_promo', false), FILTER_VALIDATE_BOOLEAN);
+            $wantsPromo = !$customerIsWalkIn && filter_var($request->input('use_promo', false), FILTER_VALIDATE_BOOLEAN);
             $requiredPoints = (int) (Setting::where('key', 'promo_required_points')->value('value') ?? 5);
             $promoServiceId = (int) (Setting::where('key', 'promo_service_id')->value('value') ?? 0);
             $promoClaimed = false;
@@ -152,12 +291,14 @@ class POSController extends Controller
                 }
             }
 
-            // Logika Poin
-            if ($promoClaimed) {
-                $customer->decrement('points', $requiredPoints);
-            } else {
-                // Tiap transaksi normal (bukan klaim promo) dapat +1 poin
-                $customer->increment('points');
+            // Logika Poin (Pelanggan Umum tidak mendapat / menukar poin)
+            if (!$customerIsWalkIn) {
+                if ($promoClaimed) {
+                    $customer->decrement('points', $requiredPoints);
+                } else {
+                    // Tiap transaksi normal (bukan klaim promo) dapat +1 poin
+                    $customer->increment('points');
+                }
             }
 
             DB::commit();
@@ -170,7 +311,7 @@ class POSController extends Controller
                 'print_58mm_url' => route('transactions.print', [$transaction->id, 'format' => '58mm', 'autoprint' => '1']),
                 'print_80mm_url' => route('transactions.print', [$transaction->id, 'format' => '80mm', 'autoprint' => '1']),
                 'label_url' => route('transactions.print-label', $transaction->id),
-                'whatsapp_url' => route('transactions.whatsapp', $transaction->id),
+                'whatsapp_url' => !empty($customer->phone) ? route('transactions.whatsapp', $transaction->id) : null,
                 'redirect_url' => route('transactions.show', $transaction->id)
             ]);
 
