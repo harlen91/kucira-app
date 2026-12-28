@@ -35,6 +35,7 @@ class DatabaseSeeder extends Seeder
                 'password' => bcrypt('password'),
                 'role' => 'superadmin',
                 'tenant_id' => null,
+                'email_verified_at' => now(),
             ]
         );
 
@@ -71,6 +72,7 @@ class DatabaseSeeder extends Seeder
                 'password' => bcrypt('password'),
                 'role' => 'admin',
                 'tenant_id' => $tenant->id,
+                'email_verified_at' => now(),
             ]
         );
 
@@ -81,6 +83,7 @@ class DatabaseSeeder extends Seeder
                 'password' => bcrypt('password'),
                 'role' => 'kasir',
                 'tenant_id' => $tenant->id,
+                'email_verified_at' => now(),
             ]
         );
 

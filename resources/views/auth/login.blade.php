@@ -31,6 +31,12 @@
                                     </div>
                                     @endif
 
+                                    @if(session('status'))
+                                    <div class="alert alert-success border-0 shadow-sm small py-2">
+                                        <i class="fas fa-check-circle mr-1"></i> {{ session('status') }}
+                                    </div>
+                                    @endif
+
                                     @if(session('success'))
                                     <div class="alert alert-success border-0 shadow-sm small py-2">
                                         <i class="fas fa-check-circle mr-1"></i> {{ session('success') }}
@@ -42,8 +48,13 @@
                                         <div class="form-group">
                                             <input type="email" name="email" class="form-control form-control-user" placeholder="Email Anda..." required autofocus value="{{ old('email') }}">
                                         </div>
-                                        <div class="form-group">
+                                        <div class="form-group mb-2">
                                             <input type="password" name="password" class="form-control form-control-user" placeholder="Password..." required>
+                                        </div>
+                                        <div class="text-right mb-3">
+                                            <a href="{{ route('password.request') }}" class="small font-weight-bold text-primary">
+                                                Lupa Password?
+                                            </a>
                                         </div>
                                         <button type="submit" class="btn btn-primary btn-user btn-block font-weight-bold shadow-sm">
                                             <i class="fas fa-sign-in-alt mr-1"></i> MASUK SEKARANG

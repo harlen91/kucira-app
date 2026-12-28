@@ -46,6 +46,7 @@ class SubscriptionSaaSTest extends TestCase
             'tenant_id' => $this->tenant->id,
             'name' => 'Owner Makmur',
             'email' => 'makmur@laundry.com',
+            'email_verified_at' => now(),
             'password' => bcrypt('password'),
             'role' => 'admin',
         ]);

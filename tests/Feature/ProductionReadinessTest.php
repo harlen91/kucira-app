@@ -70,6 +70,7 @@ class ProductionReadinessTest extends TestCase
             'tenant_id' => $this->tenantA->id,
             'name' => 'Owner Alpha',
             'email' => 'owner.a@example.com',
+            'email_verified_at' => now(),
             'password' => bcrypt('password'),
             'role' => 'admin',
         ]);
@@ -77,6 +78,7 @@ class ProductionReadinessTest extends TestCase
             'tenant_id' => $this->tenantA->id,
             'name' => 'Kasir Alpha',
             'email' => 'kasir.a@example.com',
+            'email_verified_at' => now(),
             'password' => bcrypt('password'),
             'role' => 'kasir',
         ]);
@@ -96,6 +98,7 @@ class ProductionReadinessTest extends TestCase
             'tenant_id' => $this->tenantB->id,
             'name' => 'Owner Beta',
             'email' => 'owner.b@example.com',
+            'email_verified_at' => now(),
             'password' => bcrypt('password'),
             'role' => 'admin',
         ]);
@@ -103,6 +106,7 @@ class ProductionReadinessTest extends TestCase
         $this->superAdmin = User::create([
             'name' => 'Super Admin',
             'email' => 'superadmin@example.com',
+            'email_verified_at' => now(),
             'password' => bcrypt('password'),
             'role' => 'superadmin',
             'tenant_id' => null,

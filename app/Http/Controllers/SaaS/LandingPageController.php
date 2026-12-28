@@ -159,8 +159,23 @@ class LandingPageController extends Controller
             // Auto-login user yang baru terdaftar
             Auth::login($user);
 
-            return redirect()->route('dashboard')
-                ->with('success', 'Selamat datang di Kucira! Akun Anda aktif dengan Paket Free Trial 14 Hari.');
+            // Kirim email konfirmasi pendaftaran secara sinkron
+            try {
+                $user->sendEmailVerificationNotification();
+                $flashType = 'status';
+                $flashMessage = 'Akun berhasil dibuat! Kami telah mengirim tautan konfirmasi ke ' . $user->email . '. Silakan cek Inbox atau folder Spam.';
+            } catch (\Throwable $e) {
+                Log::error('Initial verification email failed', [
+                    'user_id' => $user->id,
+                    'email' => $user->email,
+                    'error' => $e->getMessage(),
+                ]);
+                $flashType = 'error';
+                $flashMessage = 'Akun berhasil dibuat, namun email konfirmasi gagal terkirim sementara. Silakan klik tombol Kirim Ulang Email Konfirmasi di bawah.';
+            }
+
+            return redirect()->route('verification.notice')
+                ->with($flashType, $flashMessage);
 
         } catch (\Throwable $e) {
             DB::rollBack();

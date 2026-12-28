@@ -31,6 +31,7 @@ class SuperAdminTest extends TestCase
         $this->superAdmin = User::create([
             'name' => 'Superadmin Platform',
             'email' => 'superadmin@kucira.edukasikodenusantara.biz.id',
+            'email_verified_at' => now(),
             'password' => bcrypt('password'),
             'role' => 'superadmin',
             'tenant_id' => null,
@@ -46,6 +47,7 @@ class SuperAdminTest extends TestCase
             'tenant_id' => $this->tenant->id,
             'name' => 'Owner X',
             'email' => 'ownerX@laundry.com',
+            'email_verified_at' => now(),
             'password' => bcrypt('password'),
             'role' => 'admin',
         ]);

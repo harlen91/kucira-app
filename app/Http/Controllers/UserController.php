@@ -47,6 +47,7 @@ class UserController extends Controller
             'tenant_id' => $tenant?->id,
             'name' => $request->name,
             'email' => $request->email,
+            'email_verified_at' => now(),
             'password' => Hash::make($request->password),
             'role' => $request->role,
         ]);

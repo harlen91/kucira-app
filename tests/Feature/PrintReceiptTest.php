@@ -50,6 +50,7 @@ class PrintReceiptTest extends TestCase
             'tenant_id' => $this->tenant->id,
             'name' => 'Admin Print',
             'email' => 'adminprint@laundry.com',
+            'email_verified_at' => now(),
             'password' => bcrypt('password'),
             'role' => 'admin',
         ]);

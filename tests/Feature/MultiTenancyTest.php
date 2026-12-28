@@ -50,6 +50,7 @@ class MultiTenancyTest extends TestCase
             'tenant_id' => $this->tenantA->id,
             'name' => 'Owner A',
             'email' => 'ownerA@gmail.com',
+            'email_verified_at' => now(),
             'password' => bcrypt('password'),
             'role' => 'admin',
         ]);
@@ -69,6 +70,7 @@ class MultiTenancyTest extends TestCase
             'tenant_id' => $this->tenantB->id,
             'name' => 'Owner B',
             'email' => 'ownerB@gmail.com',
+            'email_verified_at' => now(),
             'password' => bcrypt('password'),
             'role' => 'admin',
         ]);

@@ -1,7 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\CustomerController;
@@ -34,6 +36,25 @@ Route::get('/login', [LoginController::class, 'index'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:10,1')->name('login.post');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
+// Forgot & Reset Password Routes
+Route::middleware('guest')->group(function () {
+    Route::get('/forgot-password', [PasswordResetController::class, 'showLinkRequestForm'])->name('password.request');
+    Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLinkEmail'])->middleware('throttle:5,1')->name('password.email');
+    Route::get('/reset-password/{token}', [PasswordResetController::class, 'showResetForm'])->name('password.reset');
+    Route::post('/reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:5,1')->name('password.update');
+});
+
+// Email Verification Routes
+Route::middleware('auth')->group(function () {
+    Route::get('/email/verify', [EmailVerificationController::class, 'notice'])->name('verification.notice');
+    Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify');
+    Route::post('/email/verification-notification', [EmailVerificationController::class, 'resend'])
+        ->middleware('throttle:6,1')
+        ->name('verification.send');
+});
+
 // Public Status Checker (Pelanggan Laundry)
 Route::get('/cek-status', [PublicStatusController::class, 'index'])->name('status-checker.index');
 Route::post('/cek-status', [PublicStatusController::class, 'check'])->middleware('throttle:30,1')->name('status-checker.check');
@@ -63,7 +84,7 @@ Route::middleware(['auth'])->post('/superadmin/stop-impersonate', [SuperAdminCon
 | Tenant Subscription & Billing Routes
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/subscription/renew', [SubscriptionController::class, 'renew'])->name('subscription.renew');
 
     Route::middleware(['can:is-admin'])->group(function () {
@@ -76,10 +97,10 @@ Route::middleware(['auth'])->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| Protected Operational Routes (Dilindungi Masa Aktif Langganan)
+| Protected Operational Routes (Dilindungi Verifikasi Email & Langganan)
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'check.subscription'])->group(function () {
+Route::middleware(['auth', 'verified', 'check.subscription'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Shift Management

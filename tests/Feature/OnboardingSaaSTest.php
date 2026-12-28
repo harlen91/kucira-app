@@ -5,7 +5,9 @@ namespace Tests\Feature;
 use App\Models\Plan;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Notifications\VerifyEmailNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class OnboardingSaaSTest extends TestCase
@@ -35,6 +37,8 @@ class OnboardingSaaSTest extends TestCase
 
     public function test_can_register_new_tenant_self_service()
     {
+        Notification::fake();
+
         $payload = [
             'laundry_name' => 'Fresh Laundry Express',
             'owner_name' => 'Budi Santoso',
@@ -47,7 +51,12 @@ class OnboardingSaaSTest extends TestCase
 
         $response = $this->post(route('register.post'), $payload);
 
-        $response->assertRedirect(route('dashboard'));
+        $response->assertRedirect(route('verification.notice'));
+
+        $user = User::where('email', 'budi@freshlaundry.com')->first();
+        $this->assertNotNull($user);
+        $this->assertNull($user->email_verified_at);
+        Notification::assertSentTo($user, VerifyEmailNotification::class);
 
         // Cek Tenant berhasil dibuat
         $this->assertDatabaseHas('tenants', [
