@@ -365,7 +365,7 @@
                 </div>
                 <div class="col-md-3 mb-4">
                     <h6 class="text-white font-weight-bold mb-3">Bantuan & Kontak</h6>
-                    <p class="small text-muted mb-2"><i class="fab fa-whatsapp mr-2 text-success"></i> WhatsApp Support: 0812-3456-7890</p>
+                    <p class="small text-muted mb-2"><i class="fab fa-whatsapp mr-2 text-success"></i> WhatsApp Support: <a href="https://wa.me/6285261722232" target="_blank" rel="noopener noreferrer" class="text-muted">085261722232</a></p>
                     <p class="small text-muted"><i class="fas fa-envelope mr-2 text-primary"></i> Email: kucira@edukasikodenusantara.biz.id</p>
                 </div>
             </div>
