@@ -59,7 +59,9 @@ class SuperAdminTest extends TestCase
         $response->assertStatus(200)
             ->assertSee('SuperAdmin SaaS Platform Analytics')
             ->assertSee('kucira-theme.css', false)
-            ->assertSee('kucira-superadmin-sidebar', false);
+            ->assertSee('kucira-superadmin-sidebar', false)
+            ->assertSee('assets/img/kucira-icon.png', false)
+            ->assertDontSee('assets/img/app-icon.jpg', false);
     }
 
     public function test_regular_owner_cannot_access_superadmin()

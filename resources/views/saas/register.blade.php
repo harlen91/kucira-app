@@ -40,8 +40,8 @@
             <div class="col-lg-6 col-md-8">
                 <div class="text-center mb-4">
                     <a href="{{ url('/') }}" class="text-white text-decoration-none">
-                        <img src="{{ asset('assets/img/app-icon.jpg') }}" alt="Logo Kucira" width="64" height="64"
-                            class="rounded-circle shadow mb-2" style="width: 64px; height: 64px; object-fit: cover;">
+                        <img src="{{ asset('assets/img/kucira-icon.png') }}" alt="Logo Kucira" width="64" height="64"
+                            class="kucira-auth-logo mb-2" style="width: 64px; height: 64px;">
                         <h3 class="font-weight-bold">Kuci<span class="text-warning">ra</span></h3>
                     </a>
                     <p class="text-white-50">Mulai Uji Coba Gratis 14 Hari Tanpa Biaya di Awal</p>

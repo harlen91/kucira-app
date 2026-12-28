@@ -36,7 +36,7 @@
             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ url('/') }}">
                 <div class="sidebar-brand-icon">
-                    <img src="{{ asset('assets/img/app-icon.jpg') }}" alt="Logo Kucira" width="38" height="38" class="rounded shadow-sm" style="width: 38px; height: 38px; object-fit: cover;">
+                    <img src="{{ asset('assets/img/kucira-icon.png') }}" alt="Logo Kucira" width="38" height="38" class="kucira-sidebar-logo">
                 </div>
                 <div class="sidebar-brand-text mx-3">Kucira</div>
             </a>

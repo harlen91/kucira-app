@@ -21,7 +21,7 @@
             <div class="col-xl-6 col-lg-7 col-md-9">
                 <div class="text-center mb-4">
                     <a href="{{ url('/') }}" class="text-white text-decoration-none">
-                        <img src="{{ asset('assets/img/app-icon.jpg') }}" alt="Logo Kucira" width="56" height="56" class="rounded-circle shadow mb-2" style="width: 56px; height: 56px; object-fit: cover;">
+                        <img src="{{ asset('assets/img/kucira-icon.png') }}" alt="Logo Kucira" width="56" height="56" class="kucira-auth-logo mb-2" style="width: 56px; height: 56px;">
                         <h3 class="font-weight-bold mb-0">Kuci<span class="text-warning">ra</span></h3>
                     </a>
                 </div>

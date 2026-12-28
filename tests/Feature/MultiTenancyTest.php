@@ -94,6 +94,8 @@ class MultiTenancyTest extends TestCase
         $responseA = $this->actingAs($this->userA)->get(route('customers.index'));
         $responseA->assertStatus(200);
         $responseA->assertSee('kucira-theme.css', false);
+        $responseA->assertSee('assets/img/kucira-icon.png', false);
+        $responseA->assertDontSee('assets/img/app-icon.jpg', false);
         $responseA->assertSee('Pelanggan Rahasia A');
         $responseA->assertDontSee('Pelanggan Rahasia B');
 
