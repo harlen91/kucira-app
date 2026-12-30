@@ -67,6 +67,11 @@
                     <i class="fas fa-fw fa-store-alt"></i>
                     <span>Kelola Tenant</span></a>
             </li>
+            <li class="nav-item {{ request()->routeIs('superadmin.leads*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('superadmin.leads.index') }}">
+                    <i class="fas fa-fw fa-user-tie"></i>
+                    <span>Calon Customer</span></a>
+            </li>
             <li class="nav-item {{ request()->routeIs('superadmin.plans*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('superadmin.plans.index') }}">
                     <i class="fas fa-fw fa-layer-group"></i>

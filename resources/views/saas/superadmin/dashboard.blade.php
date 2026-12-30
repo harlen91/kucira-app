@@ -9,6 +9,9 @@
             <p class="text-muted small mb-0">Ringkasan performa bisnis, konversi tenant, dan antrean tindak lanjut Kucira.</p>
         </div>
         <div class="mt-2 mt-sm-0">
+            <a href="{{ route('superadmin.leads.index') }}" class="btn btn-outline-primary btn-sm shadow-sm font-weight-bold mr-1">
+                <i class="fas fa-user-tie fa-sm mr-1"></i> Calon Customer
+            </a>
             <a href="{{ route('superadmin.tenants') }}" class="btn btn-primary btn-sm shadow-sm font-weight-bold mr-1">
                 <i class="fas fa-store fa-sm mr-1"></i> Kelola Tenant
             </a>

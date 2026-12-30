@@ -24,6 +24,7 @@ use App\Http\Controllers\SaaS\SuperAdminAnnouncementController;
 use App\Http\Controllers\SaaS\SuperAdminAuditLogController;
 use App\Http\Controllers\SaaS\SuperAdminController;
 use App\Http\Controllers\SaaS\SuperAdminInvoiceController;
+use App\Http\Controllers\SaaS\SuperAdminLeadController;
 use App\Http\Controllers\SaaS\SuperAdminPlanController;
 
 /*
@@ -88,6 +89,17 @@ Route::middleware(['auth', 'superadmin'])->prefix('superadmin')->name('superadmi
     Route::post('/tenants/{tenant}/impersonate', [SuperAdminController::class, 'impersonate'])->name('impersonate');
     Route::post('/tenants/{tenant}/users/{user}/verify', [SuperAdminController::class, 'verifyUserEmail'])->name('tenants.users.verify');
     Route::post('/tenants/{tenant}/users/{user}/resend-verification', [SuperAdminController::class, 'resendUserVerification'])->name('tenants.users.resend-verification');
+
+    // Manajemen Calon Customer (Leads CRM) & Outreach
+    Route::get('/leads', [SuperAdminLeadController::class, 'index'])->name('leads.index');
+    Route::get('/leads/export', [SuperAdminLeadController::class, 'export'])->name('leads.export');
+    Route::post('/leads', [SuperAdminLeadController::class, 'store'])->name('leads.store');
+    Route::get('/leads/{lead}', [SuperAdminLeadController::class, 'show'])->name('leads.show');
+    Route::put('/leads/{lead}', [SuperAdminLeadController::class, 'update'])->name('leads.update');
+    Route::delete('/leads/{lead}', [SuperAdminLeadController::class, 'destroy'])->name('leads.destroy');
+    Route::post('/leads/{lead}/send-email', [SuperAdminLeadController::class, 'sendEmail'])->name('leads.send-email');
+    Route::post('/leads/{lead}/send-whatsapp', [SuperAdminLeadController::class, 'sendWhatsapp'])->name('leads.send-whatsapp');
+    Route::post('/leads/{lead}/convert', [SuperAdminLeadController::class, 'convertToTenant'])->name('leads.convert');
 
     // Manajemen Paket Langganan (Plans CRUD)
     Route::get('/plans', [SuperAdminPlanController::class, 'index'])->name('plans.index');
