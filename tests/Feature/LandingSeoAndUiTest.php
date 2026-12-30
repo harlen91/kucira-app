@@ -97,4 +97,18 @@ class LandingSeoAndUiTest extends TestCase
         $this->get(route('status-checker.index'))->assertStatus(200)->assertSee('kucira-theme.css', false);
         $this->get(route('password.request'))->assertStatus(200)->assertSee('kucira-theme.css', false);
     }
+
+    public function test_all_web_routes_are_cacheable_without_closures(): void
+    {
+        foreach (app('router')->getRoutes() as $route) {
+            if (!in_array('web', $route->middleware(), true)) {
+                continue;
+            }
+
+            $this->assertFalse(
+                $route->getAction('uses') instanceof \Closure,
+                "Route [{$route->uri()}] menggunakan Closure sehingga php artisan route:cache akan gagal."
+            );
+        }
+    }
 }
