@@ -19,6 +19,8 @@ class SaasInvoice extends Model
         'payment_status',
         'snap_token',
         'payment_gateway_ref',
+        'payment_method',
+        'notes',
         'paid_at',
     ];
 

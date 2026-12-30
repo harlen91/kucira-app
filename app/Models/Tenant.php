@@ -21,6 +21,7 @@ class Tenant extends Model
         'logo',
         'status',
         'trial_ends_at',
+        'admin_notes',
     ];
 
     protected $casts = [
@@ -52,6 +53,21 @@ class Tenant extends Model
     public function transactions(): HasMany
     {
         return $this->hasMany(Transaction::class);
+    }
+
+    public function customers(): HasMany
+    {
+        return $this->hasMany(Customer::class);
+    }
+
+    public function services(): HasMany
+    {
+        return $this->hasMany(Service::class);
+    }
+
+    public function auditLogs(): HasMany
+    {
+        return $this->hasMany(AdminAuditLog::class);
     }
 
     /**
@@ -131,5 +147,46 @@ class Tenant extends Model
         }
 
         return $this->users()->count() < $plan->max_users;
+    }
+
+    /**
+     * Tentukan status operasional aktual tenant (dipakai saat unsuspend).
+     */
+    public function resolveOperationalStatus(): string
+    {
+        $hasActivePaid = $this->subscriptions()
+            ->where('status', 'active')
+            ->where(function ($q) {
+                $q->whereNull('expires_at')
+                    ->orWhere('expires_at', '>', Carbon::now());
+            })
+            ->exists();
+
+        if ($hasActivePaid) {
+            return 'active';
+        }
+
+        if ($this->trial_ends_at && $this->trial_ends_at->isFuture()) {
+            return 'trial';
+        }
+
+        return 'expired';
+    }
+
+    /**
+     * Normalisasi nomor WhatsApp ke format internasional (62...).
+     */
+    public function whatsappPhone(): ?string
+    {
+        $digits = preg_replace('/\D+/', '', (string) $this->phone);
+        if ($digits === '' || $digits === null) {
+            return null;
+        }
+
+        if (str_starts_with($digits, '0')) {
+            return '62' . substr($digits, 1);
+        }
+
+        return $digits;
     }
 }

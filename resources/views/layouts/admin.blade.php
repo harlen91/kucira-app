@@ -60,17 +60,40 @@
             @if(auth()->user()->isSuperAdmin())
             <!-- Divider -->
             <hr class="sidebar-divider">
-            <div class="sidebar-heading">SaaS Management</div>
+            <div class="sidebar-heading">Manajemen Tenant & Paket</div>
 
             <li class="nav-item {{ request()->routeIs('superadmin.tenants*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('superadmin.tenants') }}">
                     <i class="fas fa-fw fa-store-alt"></i>
                     <span>Kelola Tenant</span></a>
             </li>
+            <li class="nav-item {{ request()->routeIs('superadmin.plans*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('superadmin.plans.index') }}">
+                    <i class="fas fa-fw fa-layer-group"></i>
+                    <span>Paket Langganan</span></a>
+            </li>
+
+            <hr class="sidebar-divider">
+            <div class="sidebar-heading">Keuangan & Komunikasi</div>
+
             <li class="nav-item {{ request()->routeIs('superadmin.invoices*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('superadmin.invoices') }}">
                     <i class="fas fa-fw fa-file-invoice-dollar"></i>
                     <span>Invoice Langganan</span></a>
+            </li>
+            <li class="nav-item {{ request()->routeIs('superadmin.announcements*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('superadmin.announcements.index') }}">
+                    <i class="fas fa-fw fa-bullhorn"></i>
+                    <span>Pengumuman Tenant</span></a>
+            </li>
+
+            <hr class="sidebar-divider">
+            <div class="sidebar-heading">Keamanan & Audit</div>
+
+            <li class="nav-item {{ request()->routeIs('superadmin.audit-logs*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('superadmin.audit-logs.index') }}">
+                    <i class="fas fa-fw fa-clipboard-list"></i>
+                    <span>Audit Log</span></a>
             </li>
             @endif
 
@@ -318,9 +341,50 @@
 
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
+                    @if(!auth()->user()->isSuperAdmin() && isset($activeAnnouncements) && $activeAnnouncements->isNotEmpty())
+                        @foreach($activeAnnouncements as $announcement)
+                        @php
+                            $alertIcon = match($announcement->type) {
+                                'warning' => 'fa-exclamation-triangle',
+                                'success' => 'fa-check-circle',
+                                'danger' => 'fa-exclamation-circle',
+                                default => 'fa-bullhorn',
+                            };
+                        @endphp
+                        <div class="alert alert-{{ $announcement->type }} border-0 shadow-sm d-flex justify-content-between align-items-start" role="alert">
+                            <div class="pr-3">
+                                <div class="font-weight-bold mb-1">
+                                    <i class="fas {{ $alertIcon }} mr-1"></i> {{ $announcement->title }}
+                                </div>
+                                <div class="small mb-0">{{ $announcement->message }}</div>
+                            </div>
+                            @if($announcement->is_dismissible)
+                            <form action="{{ route('announcements.dismiss', $announcement->id) }}" method="POST" class="ml-2 flex-shrink-0">
+                                @csrf
+                                <button type="submit" class="close" aria-label="Tutup pengumuman" title="Tutup pengumuman">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </form>
+                            @endif
+                        </div>
+                        @endforeach
+                    @endif
+
                     @if(session('success'))
                     <div class="alert alert-success border-0 shadow-sm border-left-success">
                         {{ session('success') }}
+                    </div>
+                    @endif
+
+                    @if(session('info'))
+                    <div class="alert alert-info border-0 shadow-sm border-left-info">
+                        {{ session('info') }}
+                    </div>
+                    @endif
+
+                    @if(session('warning'))
+                    <div class="alert alert-warning border-0 shadow-sm border-left-warning">
+                        {{ session('warning') }}
                     </div>
                     @endif
                     

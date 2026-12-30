@@ -20,7 +20,11 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\SaaS\LandingPageController;
 use App\Http\Controllers\SaaS\SubscriptionController;
+use App\Http\Controllers\SaaS\SuperAdminAnnouncementController;
+use App\Http\Controllers\SaaS\SuperAdminAuditLogController;
 use App\Http\Controllers\SaaS\SuperAdminController;
+use App\Http\Controllers\SaaS\SuperAdminInvoiceController;
+use App\Http\Controllers\SaaS\SuperAdminPlanController;
 
 /*
 |--------------------------------------------------------------------------
@@ -91,15 +95,49 @@ Route::post('/subscription/webhook', [SubscriptionController::class, 'webhook'])
 */
 Route::middleware(['auth', 'superadmin'])->prefix('superadmin')->name('superadmin.')->group(function () {
     Route::get('/', [SuperAdminController::class, 'dashboard'])->name('dashboard');
+
+    // Manajemen Tenant & Tenant 360
     Route::get('/tenants', [SuperAdminController::class, 'tenants'])->name('tenants');
+    Route::get('/tenants/export', [SuperAdminController::class, 'exportTenants'])->name('tenants.export');
+    Route::post('/tenants', [SuperAdminController::class, 'storeTenant'])->name('tenants.store');
+    Route::get('/tenants/{tenant}', [SuperAdminController::class, 'showTenant'])->name('tenants.show');
+    Route::put('/tenants/{tenant}', [SuperAdminController::class, 'updateTenant'])->name('tenants.update');
     Route::post('/tenants/{tenant}/extend', [SuperAdminController::class, 'extendSubscription'])->name('extend');
     Route::post('/tenants/{tenant}/toggle-suspend', [SuperAdminController::class, 'toggleSuspend'])->name('toggle-suspend');
     Route::post('/tenants/{tenant}/impersonate', [SuperAdminController::class, 'impersonate'])->name('impersonate');
-    Route::get('/invoices', [SuperAdminController::class, 'invoices'])->name('invoices');
+    Route::post('/tenants/{tenant}/users/{user}/verify', [SuperAdminController::class, 'verifyUserEmail'])->name('tenants.users.verify');
+    Route::post('/tenants/{tenant}/users/{user}/resend-verification', [SuperAdminController::class, 'resendUserVerification'])->name('tenants.users.resend-verification');
+
+    // Manajemen Paket Langganan (Plans CRUD)
+    Route::get('/plans', [SuperAdminPlanController::class, 'index'])->name('plans.index');
+    Route::get('/plans/create', [SuperAdminPlanController::class, 'create'])->name('plans.create');
+    Route::post('/plans', [SuperAdminPlanController::class, 'store'])->name('plans.store');
+    Route::get('/plans/{plan}/edit', [SuperAdminPlanController::class, 'edit'])->name('plans.edit');
+    Route::put('/plans/{plan}', [SuperAdminPlanController::class, 'update'])->name('plans.update');
+    Route::post('/plans/{plan}/toggle-active', [SuperAdminPlanController::class, 'toggleActive'])->name('plans.toggle-active');
+
+    // Manajemen Invoice Pro
+    Route::get('/invoices', [SuperAdminInvoiceController::class, 'index'])->name('invoices');
+    Route::get('/invoices/export', [SuperAdminInvoiceController::class, 'export'])->name('invoices.export');
+    Route::post('/invoices/{invoice}/mark-paid', [SuperAdminInvoiceController::class, 'markPaid'])->name('invoices.mark-paid');
+    Route::post('/invoices/{invoice}/mark-failed', [SuperAdminInvoiceController::class, 'markFailed'])->name('invoices.mark-failed');
+
+    // Pengumuman / Broadcast ke Tenant
+    Route::get('/announcements', [SuperAdminAnnouncementController::class, 'index'])->name('announcements.index');
+    Route::post('/announcements', [SuperAdminAnnouncementController::class, 'store'])->name('announcements.store');
+    Route::put('/announcements/{announcement}', [SuperAdminAnnouncementController::class, 'update'])->name('announcements.update');
+    Route::post('/announcements/{announcement}/toggle-active', [SuperAdminAnnouncementController::class, 'toggleActive'])->name('announcements.toggle-active');
+    Route::delete('/announcements/{announcement}', [SuperAdminAnnouncementController::class, 'destroy'])->name('announcements.destroy');
+
+    // Audit Log Aktivitas SuperAdmin
+    Route::get('/audit-logs', [SuperAdminAuditLogController::class, 'index'])->name('audit-logs.index');
 });
 
 // Stop Impersonating Route
 Route::middleware(['auth'])->post('/superadmin/stop-impersonate', [SuperAdminController::class, 'stopImpersonate'])->name('superadmin.stop-impersonate');
+
+// Dismiss pengumuman banner untuk user tenant
+Route::middleware(['auth', 'verified'])->post('/announcements/{announcement}/dismiss', [SuperAdminAnnouncementController::class, 'dismiss'])->name('announcements.dismiss');
 
 /*
 |--------------------------------------------------------------------------
